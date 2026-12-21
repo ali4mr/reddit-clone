@@ -43,7 +43,7 @@ Import `feddit.postman_collection.json` into Postman to try every endpoint.
 | Method | Endpoint | Body | Returns |
 |---|---|---|---|
 | GET | `/feed?sort=new\|top&page=1&all=true` | — | `{ posts, hasMore }` (joined communities, or all) |
-| POST | `/posts` 🔒 | `{ community, title, body }` | New post |
+| POST | `/posts` 🔒 | `{ community, title, body, image? }` (`image` is a base64 data URL) | New post |
 | GET | `/posts/:id` | — | Post + `score` + `myVote` + `moderator` |
 | PUT | `/posts/:id` 🔒 author | `{ body }` | Updated post |
 | DELETE | `/posts/:id` 🔒 author or moderator | — | `{ message }` |
