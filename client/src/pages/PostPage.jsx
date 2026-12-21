@@ -19,7 +19,7 @@ export default function PostPage({ user }) {
   const [commentOpen, setCommentOpen] = useState(false);
   const [editing, setEditing] = useState(false);
   const [editText, setEditText] = useState('');
-  const [summary, setSummary] = useState('');
+  const [summary, setSummary] = useState(null);
   const [loadingSummary, setLoadingSummary] = useState(false);
   const [confirmBox, setConfirmBox] = useState(null);
   const [error, setError] = useState('');
@@ -49,7 +49,7 @@ export default function PostPage({ user }) {
     try {
       const updated = await api(`/posts/${id}`, 'PUT', { body: editText });
       setPost({ ...post, ...updated });
-      setSummary('');
+      setSummary(null);
       setEditing(false);
     } catch (err) {
       showToast(err.message);
@@ -92,7 +92,8 @@ export default function PostPage({ user }) {
     setLoadingSummary(true);
     try {
       const data = await api(`/posts/${id}/summary`, 'POST');
-      setSummary(data.summary);
+      if (!data.translations) throw new Error('Bilingual summary unavailable');
+      setSummary({ id, ...data.translations });
     } catch (err) {
       showToast(err.message);
     }
@@ -163,7 +164,21 @@ export default function PostPage({ user }) {
           <p className="post-body">{post.body}</p>
         )}
 
-        {summary && <div className="summary"><SparkIcon /> {summary}</div>}
+        {summary?.id === id && (
+          <div className="summary" role="status">
+            <SparkIcon />
+            <div style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>
+              <div lang="en" dir="ltr">
+                <strong>English</strong>
+                <div>{summary.en}</div>
+              </div>
+              <div lang="ar" dir="rtl" style={{ marginTop: 12, borderTop: '1px solid var(--border)', paddingTop: 10 }}>
+                <strong>العربية</strong>
+                <div>{summary.ar}</div>
+              </div>
+            </div>
+          </div>
+        )}
 
         <div className="post-actions">
           <Votes url={`/posts/${post.id}/vote`} score={post.score} myVote={post.myVote} />
