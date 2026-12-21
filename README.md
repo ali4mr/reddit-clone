@@ -7,7 +7,7 @@ Web Development course project, Idea 1.
 | Frontend | React + Vite + React Router | `client/` |
 | Backend | Node.js + Express | `server/` |
 | Database | MongoDB (Atlas) with Mongoose | `server/models/` |
-| AI | Google Gemini (post summaries) | `server/routes/summary.js` |
+| AI | OpenAI `gpt-4.1-mini` (post summaries in English and Arabic) | `server/routes/summary.js` |
 
 ## 1. Set up the database (once)
 
@@ -15,7 +15,7 @@ Web Development course project, Idea 1.
 2. In Atlas: **Database Access** → make a user and password. **Network Access** → add `0.0.0.0/0`.
 3. Copy the connection string (Connect → Drivers).
 4. In `server/`, copy `.env.example` to `.env` and paste the string into `MONGO_URI`. Put `feddit` as the database name before the `?`.
-5. Optional: put a Gemini key in `GEMINI_API_KEY` (free from https://aistudio.google.com/apikey) for the Summarize button.
+5. Optional: put an OpenAI API key in `OPENAI_API_KEY` (from https://platform.openai.com/api-keys) for the Summarize button. Without it, everything else works and Summarize shows "AI summary is not set up".
 
 Never push `.env` to GitHub. It is in `.gitignore`.
 
@@ -60,7 +60,7 @@ React page → api('/posts') → fetch('/api/posts') → Vite proxy → Express 
 2. On https://render.com create a **Web Service** from the repo.
 3. Build command: `cd client && npm install && npm run build && cd ../server && npm install`
 4. Start command: `cd server && npm start`
-5. Add the environment variables `MONGO_URI` and `GEMINI_API_KEY`.
+5. Add the environment variables `MONGO_URI` and `OPENAI_API_KEY`.
 
 ## 5. Docs
 
@@ -77,3 +77,4 @@ React page → api('/posts') → fetch('/api/posts') → Vite proxy → Express 
 - Login creates a random token saved in the `sessions` collection. The browser sends it in the `Authorization` header.
 - Every route that changes data checks the token, and edit/delete routes check that you are the author or the community moderator.
 - Images are checked to be real image data and under about 300KB.
+- API keys (`OPENAI_API_KEY`) live only in `server/.env` and are never sent to the browser.

@@ -48,7 +48,7 @@ Import `feddit.postman_collection.json` into Postman to try every endpoint.
 | PUT | `/posts/:id` 🔒 author | `{ body }` | Updated post |
 | DELETE | `/posts/:id` 🔒 author or moderator | — | `{ message }` |
 | POST | `/posts/:id/vote` 🔒 | `{ value: 1 \| -1 \| 0 }` | `{ score, myVote }` |
-| POST | `/posts/:id/summary` | — | `{ summary }` from Google Gemini, saved on the post until it is edited |
+| POST | `/posts/:id/summary` | — | `{ summary, translations: { en, ar } }`: a 1-2 sentence summary in English and Arabic from OpenAI, saved on the post until it is edited |
 
 ## Comments
 
@@ -78,3 +78,17 @@ Errors return a status code and `{ "message": "..." }`:
 | 404 | Not found |
 | 409 | Already exists (username, email, community name) |
 | 500 | Server or database error |
+
+## AI summary details
+
+- Route: `server/routes/summary.js`. Model: OpenAI `gpt-4.1-mini`, called from the server with the key in `OPENAI_API_KEY`.
+- The first request asks OpenAI for an English and an Arabic summary and saves both on the post. Later requests return the saved summary without calling OpenAI again.
+- Editing a post clears its saved summary, so the next request makes a new one.
+
+| Code | Meaning |
+|---|---|
+| 503 | `OPENAI_API_KEY` is not set |
+| 429 | OpenAI usage limit reached |
+| 502 | OpenAI failed or could not summarize |
+| 504 | OpenAI took longer than 30 seconds |
+| 409 | The post was edited while the summary was being made |
