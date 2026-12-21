@@ -27,6 +27,7 @@ export default function PostCard({ post }) {
       <Link to={`/post/${post.id}`} className="post-link">
         <h3 className="post-title">{post.title}</h3>
         {post.body && <p className="post-preview">{post.body}</p>}
+        {post.image && <img className="post-image" src={post.image} alt={post.title} />}
       </Link>
 
       <div className="post-actions">

@@ -3,7 +3,9 @@ import { Link, useNavigate, useSearchParams } from 'react-router';
 import { api } from '../api';
 import CommunityIcon from '../components/CommunityIcon';
 import RulesBox from '../components/RulesBox';
-import { ChevronDownIcon, SearchIcon } from '../components/Icons';
+import ImageUpload from '../components/ImageUpload';
+import { fitImage } from '../image';
+import { CameraIcon, ChevronDownIcon, SearchIcon, TrashIcon } from '../components/Icons';
 
 export default function CreatePost() {
   const [params] = useSearchParams();
@@ -14,6 +16,7 @@ export default function CreatePost() {
   const [filter, setFilter] = useState('');
   const [title, setTitle] = useState('');
   const [body, setBody] = useState('');
+  const [image, setImage] = useState('');
   const [error, setError] = useState('');
   const [posting, setPosting] = useState(false);
   const navigate = useNavigate();
@@ -37,7 +40,7 @@ export default function CreatePost() {
     e.preventDefault();
     setPosting(true);
     try {
-      const post = await api('/posts', 'POST', { community, title, body });
+      const post = await api('/posts', 'POST', { community, title, body, image });
       navigate(`/post/${post.id}`);
     } catch (err) {
       setError(err.message);
@@ -110,6 +113,15 @@ export default function CreatePost() {
               value={body}
               onChange={(e) => setBody(e.target.value)}
             />
+          </div>
+          {image && <img className="post-image" src={image} alt="Preview" />}
+          <div className="image-buttons">
+            <ImageUpload label="Add image" className="btn btn-gray btn-sm" badge={false} resize={fitImage} onUpload={setImage}>
+              <CameraIcon /> {image ? 'Change image' : 'Add image'}
+            </ImageUpload>
+            {image && (
+              <button type="button" className="btn btn-gray btn-sm" onClick={() => setImage('')}><TrashIcon /> Remove image</button>
+            )}
           </div>
           {error && <p className="error">{error}</p>}
           <div className="form-buttons">
