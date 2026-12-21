@@ -2,12 +2,12 @@ const express = require('express');
 const Post = require('../models/Post');
 const Comment = require('../models/Comment');
 const { auth, optionalAuth } = require('../middleware/auth');
-const { findCommunity, findPost, formatPost } = require('../helpers');
+const { isImage, findCommunity, findPost, formatPost } = require('../helpers');
 
 const router = express.Router();
 
 router.post('/posts', auth, async (req, res) => {
-  const { title, body, community } = req.body;
+  const { title, body, community, image } = req.body;
   const found = await findCommunity(community || '');
   if (!found) return res.status(404).json({ message: 'Community not found' });
   if (!found.members.includes(req.user)) return res.status(403).json({ message: 'Join the community to post' });
@@ -16,10 +16,12 @@ router.post('/posts', auth, async (req, res) => {
   }
   if (!title || !title.trim()) return res.status(400).json({ message: 'Title is required' });
   if (title.trim().length > 300) return res.status(400).json({ message: 'Title must be 300 characters or less' });
+  if (image && !isImage(image)) return res.status(400).json({ message: 'Image is invalid or too large' });
 
   const post = await Post.create({
     title: title.trim(),
     body: body || '',
+    image: image || '',
     author: req.user,
     community: found.name,
   });

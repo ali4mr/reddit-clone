@@ -79,6 +79,7 @@ async function formatPosts(posts, username) {
     id: String(p._id),
     title: p.title,
     body: p.body,
+    image: p.image || '',
     author: p.author,
     community: p.community,
     edited: p.edited,
