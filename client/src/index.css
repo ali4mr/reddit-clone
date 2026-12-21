@@ -1070,6 +1070,19 @@ button.pill:hover:not(:disabled) {
   overflow-wrap: anywhere;
 }
 
+.post-image {
+  display: block;
+  max-width: 100%;
+  max-height: 512px;
+  margin: 8px auto 12px;
+  border-radius: 16px;
+}
+
+.image-buttons {
+  display: flex;
+  gap: 8px;
+}
+
 .post-body {
   margin: 0 0 12px;
   font-size: 14px;

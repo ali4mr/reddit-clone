@@ -47,6 +47,7 @@ erDiagram
         ObjectId _id
         String title "max 300"
         String body
+        String image "base64, optional"
         String author FK "username"
         String community FK "community name"
         Map votes "username to 1 or -1"
