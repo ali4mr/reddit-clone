@@ -164,6 +164,8 @@ export default function PostPage({ user }) {
           <p className="post-body">{post.body}</p>
         )}
 
+        {post.image && <img className="post-image" src={post.image} alt={post.title} />}
+
         {summary?.id === id && (
           <div className="summary" role="status">
             <SparkIcon />
